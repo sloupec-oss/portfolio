@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedTrack — iOS & Android · Eliška Soukupová</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:            #0D1117;
+  --surface:       #161B27;
+  --surface-2:     #1C2333;
+  --accent:        #2D64F1;
+  --accent-hover:  #4F7FF5;
+  --accent-light:  #B9D0F8;
+  --accent-purple: #7C6FCD;
+  --accent-purple-light: rgba(124,111,205,0.12);
+  --accent-green:  #1DB37A;
+  --accent-green-light: rgba(29,179,122,0.1);
+  --white:         #FFFFFF;
+  --text:          #E8EDF5;
+  --text-muted:    #5A6A85;
+  --border:        rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.15);
+  --radius:        20px;
+  --radius-sm:     10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(13,17,23,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  text-decoration: none;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+/* ─── CAPTION ─────────────────────────────────────── */
+.caption {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.caption::before {
+  content: '';
+  display: inline-block;
+  width: 18px; height: 1px;
+  background: var(--accent);
+}
+.caption.green { color: var(--accent-green); }
+.caption.green::before { background: var(--accent-green); }
+
+/* ─── BACK LINK ───────────────────────────────────── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s, gap 0.2s;
+  margin-bottom: 36px;
+}
+.back-link:hover { color: var(--accent-light); gap: 12px; }
+.back-link svg { width: 16px; height: 16px; }
+
+/* ─── HERO ────────────────────────────────────────── */
+.cs-hero {
+  padding: 160px 60px 100px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+.cs-hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -300px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(29,179,122,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cs-hero-inner { position: relative; z-index: 1; }
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.hero-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+  border: 1px solid rgba(45,100,241,0.18);
+  background: rgba(45,100,241,0.08);
+  color: var(--accent-light);
+}
+.hero-tag.green {
+  border-color: rgba(29,179,122,0.2);
+  background: rgba(29,179,122,0.08);
+  color: #6EE7B7;
+}
+
+.cs-hero h1 {
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+.cs-hero h1 em { font-style: normal; color: var(--accent-green); }
+
+.cs-hero-sub {
+  font-size: clamp(17px, 2vw, 20px);
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 640px;
+  margin-bottom: 56px;
+}
+
+.cs-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  max-width: 820px;
+}
+.cs-meta-item {
+  flex: 1;
+  min-width: 150px;
+  padding: 20px 28px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.cs-meta-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.cs-meta-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+}
+
+/* ─── COVER ───────────────────────────────────────── */
+.cs-cover {
+  padding: 0 60px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.cs-cover-img {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+.cs-cover-img img {
+  width: 100%;
+  display: block;
+}
+.cs-cover-placeholder {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0.35;
+}
+.cs-cover-placeholder svg { width: 40px; height: 40px; stroke: var(--text-muted); fill: none; stroke-width: 1; }
+.cs-cover-placeholder span { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 0.08em; }
+
+/* ─── BODY ────────────────────────────────────────── */
+.cs-body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px 120px;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.cs-sidebar {
+  position: sticky;
+  top: 100px;
+}
+.sidebar-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidebar-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 0 6px 14px;
+  margin-left: -14px;
+  border-left: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  line-height: 1.4;
+}
+.sidebar-links a:hover,
+.sidebar-links a.active {
+  color: var(--white);
+  border-left-color: var(--accent);
+}
+
+.cs-main { min-width: 0; }
+
+/* ─── SECTION ─────────────────────────────────────── */
+.cs-section {
+  margin-bottom: 80px;
+  scroll-margin-top: 100px;
+}
+.cs-section h2 {
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.cs-section p {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+.cs-section p:last-child { margin-bottom: 0; }
+.cs-section strong { color: var(--text); font-weight: 600; }
+.cs-section em { font-style: italic; color: var(--text); }
+
+/* ─── CALLOUT ─────────────────────────────────────── */
+.cs-callout {
+  border-left: 3px solid var(--accent);
+  background: rgba(45,100,241,0.05);
+  padding: 20px 28px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 28px 0;
+}
+.cs-callout.green {
+  border-left-color: var(--accent-green);
+  background: var(--accent-green-light);
+}
+.cs-callout .callout-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.cs-callout.green .callout-label { color: var(--accent-green); }
+.cs-callout p { font-size: 15px; color: var(--text); line-height: 1.7; margin: 0; }
+
+/* ─── IMAGE ───────────────────────────────────────── */
+.cs-img {
+  width: 100%;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin: 28px 0;
+}
+.cs-img > img { width: 100%; display: block; }
+.cs-img-inner {
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0.4;
+}
+.cs-img-inner svg { width: 32px; height: 32px; stroke: var(--text-muted); fill: none; stroke-width: 1; }
+.cs-img-inner span { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.08em; }
+.cs-img-caption {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.cs-img-caption::before {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+.cs-img-caption em { font-style: normal; font-weight: 600; color: var(--text); }
+
+/* ─── PROTOTYPE LINKS ─────────────────────────────── */
+.proto-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+}
+.proto-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.proto-link:hover { border-color: var(--accent-green); color: var(--accent-green); transform: translateY(-2px); }
+.proto-link svg { width: 16px; height: 16px; }
+
+/* ─── IMAGE GRID (2-col) ──────────────────────────── */
+.img-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 28px 0;
+}
+.img-grid-item {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.img-grid-item img { width: 100%; display: block; }
+.img-grid-item .img-label {
+  padding: 10px 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ─── IMAGE ROW (3-col) ───────────────────────────── */
+.img-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 28px 0;
+}
+.img-row .img-grid-item img { width: 100%; display: block; }
+
+/* ─── DIVIDER ─────────────────────────────────────── */
+.cs-divider { height: 1px; background: var(--border); margin: 64px 0; }
+
+/* ─── FOOTER NAV ──────────────────────────────────── */
+.cs-footer-nav {
+  border-top: 1px solid var(--border);
+  padding: 48px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  transition: gap 0.2s, color 0.2s;
+}
+.arrow-link:hover { color: var(--white); gap: 14px; }
+.arrow-link svg { width: 18px; height: 18px; }
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--white);
+  padding: 14px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-pill:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+footer {
+  padding: 28px 60px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+footer span {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+.behance-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 14px 28px;
+  border-radius: 50px;
+  background: #0057FF;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.behance-btn:hover { opacity: 0.85; transform: translateY(-2px); }
+
+/* ─── LIGHTBOX ────────────────────────────────────── */
+.img-zoomable {
+  cursor: zoom-in;
+  transition: opacity 0.2s;
+}
+.img-zoomable:hover { opacity: 0.85; }
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.lightbox.open { display: flex; }
+
+.lightbox-img {
+  max-width: 90vw;
+  max-height: 88vh;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 24px;
+  right: 32px;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  font-size: 32px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.lightbox-close:hover { color: white; }
+
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .cs-hero { padding: 120px 24px 80px; }
+  .cs-cover { padding: 0 24px 60px; }
+  .cs-body { grid-template-columns: 1fr; padding: 0 24px 80px; gap: 0; }
+  .cs-sidebar { display: none; }
+  .img-grid { grid-template-columns: 1fr; }
+  .img-row { grid-template-columns: 1fr; }
+  .cs-footer-nav { padding: 40px 24px; flex-direction: column; gap: 20px; align-items: flex-start; }
+  footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Eliška Soukupová</a>
+  <ul class="nav-links">
+    <li><a href="index.html#work">Projects</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="cs-hero reveal">
+  <div class="cs-hero-inner">
+    <a href="index.html#work" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 8H3M7 4l-4 4 4 4"/></svg>
+      Back to projects
+    </a>
+
+    <p class="caption">Case Study · 02</p>
+
+    <div class="hero-tags">
+      <span class="hero-tag">Mobile Design</span>
+      <span class="hero-tag">Cross-Platform</span>
+      <span class="hero-tag green">Behavioral UX</span>
+    </div>
+
+    <h1>MedTrack —<br><em>iOS & Android</em></h1>
+
+    <p class="cs-hero-sub">
+      A native medication management app that goes beyond reminders — facilitating ongoing communication between patients and their healthcare providers across both platforms.
+    </p>
+
+    <div class="cs-meta-row">
+      <div class="cs-meta-item">
+        <p class="cs-meta-label">Project</p>
+        <p class="cs-meta-value">MedTrack App</p>
+      </div>
+      <div class="cs-meta-item">
+        <p class="cs-meta-label">Role</p>
+        <p class="cs-meta-value">UX/UI Designer</p>
+      </div>
+      <div class="cs-meta-item">
+        <p class="cs-meta-label">Platforms</p>
+        <p class="cs-meta-value">iOS · Android</p>
+      </div>
+      <div class="cs-meta-item">
+        <p class="cs-meta-label">Year</p>
+        <p class="cs-meta-value">2024</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COVER -->
+<div class="cs-cover reveal">
+  <div class="cs-cover-img">
+    <img src="img/Capture-2026-04-11-174047.png" alt="MedTrack — iOS & Android mockup">
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="cs-body">
+
+  <!-- SIDEBAR -->
+  <aside class="cs-sidebar">
+    <p class="sidebar-label">Contents</p>
+    <div class="sidebar-links">
+      <a href="#overview">Overview</a>
+      <a href="#problem">Problem Statement</a>
+      <a href="#role">My Role</a>
+      <a href="#solution">Solution</a>
+      <a href="#userflows">User Flows</a>
+      <a href="#wireframes">Wireframes</a>
+      <a href="#ui">UI Design</a>
+      <a href="#conclusion">Conclusion</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="cs-main">
+
+    <!-- OVERVIEW -->
+    <div class="cs-section reveal" id="overview">
+      <p class="caption">Overview</p>
+      <h2>MedTrack — Native app for iOS and Android</h2>
+      <p>
+        This app empowers health management by not only helping users and patients solve problems with remembering to take their medication properly, but also facilitating communication with doctors. The UI phase involved understanding native iOS and Android patterns for mobile devices. I used advanced prototyping to test with iOS and Android users.
+      </p>
+
+      <div class="proto-links">
+        <a href="https://www.figma.com/proto/CI2nwX1MRrDmvc6cpqqGpS/Medtrack-iOS?page-id=1%253A9827&type=design&node-id=1-9870&viewport=431%252C2571%252C0.22&t=jEOmWk8YcOKIpJrC-1&scaling=scale-down&starting-point-node-id=1%253A9870" target="_blank" rel="noopener" class="proto-link">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2l6 6-6 6M2 8h12"/></svg>
+          Prototype iOS
+        </a>
+        <a href="https://www.figma.com/proto/1x0m5CxFqRSNqT72PRbI9t/Medtrack-Android?page-id=0%253A1&type=design&node-id=1-1201&viewport=851%252C354%252C0.09&t=ktEOeDcnTnuli9dP-1&scaling=scale-down&starting-point-node-id=1%253A1791" target="_blank" rel="noopener" class="proto-link">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2l6 6-6 6M2 8h12"/></svg>
+          Prototype Android
+        </a>
+      </div>
+
+      <div class="cs-img">
+        <img src="img/fotointro2.png" alt="MedTrack — mockup showing screens from the app across iOS and Android">
+        <div class="cs-img-caption">
+          <em>MedTrack</em> — mockup showing screens from the app.
+        </div>
+      </div>
+
+      <div class="cs-callout">
+        <p class="callout-label">More information</p>
+        <p>This app won't just serve as a reminder — it will also be a platform for communication with a wide range of specialists and doctors. Users will be able to call their doctors, schedule appointments, receive prescriptions on time, and visit doctors when needed. Another useful feature is its integration with health measurements from the user's phone.</p>
+      </div>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- PROBLEM -->
+    <div class="cs-section reveal" id="problem">
+      <p class="caption">Problem Statement</p>
+      <h2>Medication adherence is more than a reminder problem</h2>
+      <p>
+        This app helps users and patients solve their problems with forgetting to take medication on time, as well as forgetting to call their doctor for a prescription or preventive check-up. The core insight: adherence breaks down not just from forgetfulness, but from the inability to reach healthcare providers at the right moment.
+      </p>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- ROLE -->
+    <div class="cs-section reveal" id="role">
+      <p class="caption">My Role</p>
+      <h2>End-to-end UX and UI design</h2>
+      <p>
+        My responsibilities encompassed enhancing the overall user experience and user interface through crafting user flows, sketching wireframes both on paper and digitally, and conducting testing sessions with users across both platforms.
+      </p>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- SOLUTION -->
+    <div class="cs-section reveal" id="solution">
+      <p class="caption">Solution</p>
+      <h2>A user-centred pill reminder with built-in doctor communication</h2>
+      <p>
+        I dedicated efforts to designing a user-centred pill reminder app that simplifies medication management and fosters ongoing communication with healthcare providers. This app ensures users remain informed about their treatment plans and can easily connect with their doctors through messaging and calls.
+      </p>
+
+      <div class="cs-callout green">
+        <p class="callout-label">Design principle</p>
+        <p>Native fidelity over cross-platform convenience — two separate design systems, one unified information architecture. What diverged: navigation patterns and gestures. What stayed: the data model, state transitions, and communication flows.</p>
+      </div>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- USER FLOWS -->
+    <div class="cs-section reveal" id="userflows">
+      <p class="caption">User Flows</p>
+      <h2>Mapping the patient journey</h2>
+
+      <div class="img-row">
+        <div class="img-grid-item">
+          <img src="img/UserFlow1.png" alt="User Flow 1" class="img-zoomable" data-caption="User Flow 1 — Pill Reminder">
+          <div class="img-label">User Flow 1 — Pill Reminder</div>
+        </div>
+        <div class="img-grid-item">
+          <img src="img/UserFlow2.png" alt="User Flow 2" class="img-zoomable" data-caption="User Flow 2 — Schedule Appointment">
+          <div class="img-label">User Flow 2 — Schedule Appointment</div>
+        </div>
+        <div class="img-grid-item">
+          <img src="img/UserFlow3.png" alt="User Flow 3" class="img-zoomable" data-caption="User Flow 3 — Patient Health Records">
+          <div class="img-label">User Flow 3 — Patient Health Records</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- WIREFRAMES -->
+    <div class="cs-section reveal" id="wireframes">
+      <p class="caption">Mid-Fidelity Wireframes</p>
+      <h2>Structure before style</h2>
+
+      <div class="img-grid">
+        <div class="img-grid-item" style="display:flex; flex-direction:column;">
+          <div style="overflow:hidden; aspect-ratio:4/3; flex:1;">
+            <img src="img/mid-fidelity-ios.png" alt="Mid-fidelity wireframes iOS" class="img-zoomable" data-caption="Mid-Fidelity Wireframes — iOS" style="width:100%; height:100%; object-fit:cover; object-position:top; display:block; cursor:zoom-in;">
+          </div>
+          <div class="img-label">iOS wireframes</div>
+        </div>
+        <div class="img-grid-item" style="display:flex; flex-direction:column;">
+          <div style="overflow:hidden; aspect-ratio:4/3; flex:1;">
+            <img src="img/mid-fidelity-android.png" alt="Mid-fidelity wireframes Android" class="img-zoomable" data-caption="Mid-Fidelity Wireframes — Android" style="width:100%; height:100%; object-fit:cover; object-position:top; display:block; cursor:zoom-in;">
+          </div>
+          <div class="img-label">Android wireframes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- UI DESIGN -->
+    <div class="cs-section reveal" id="ui">
+      <p class="caption">UI Design</p>
+      <h2>Native fidelity for both platforms</h2>
+
+      <div class="img-grid">
+        <div class="img-grid-item">
+          <img src="img/ui-design-ios.png" alt="UI Design iOS" class="img-zoomable" data-caption="UI Design — iOS">
+          <div class="img-label">iOS — final UI</div>
+        </div>
+        <div class="img-grid-item">
+          <img src="img/ui-design-android.png" alt="UI Design Android" class="img-zoomable" data-caption="UI Design — Android">
+          <div class="img-label">Android — final UI</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- CONCLUSION -->
+    <div class="cs-section reveal" id="conclusion">
+      <p class="caption">Conclusion</p>
+      <h2>What I learned</h2>
+      <p>
+        In this project, I explored what users truly need and gained a clear picture of how the routing and flow of the MedTrack app could develop. I learned how important it is to think in detail about user needs — to understand how people behave when managing their medication, and how to make an app both genuinely useful and understandable.
+      </p>
+      <p>
+        I thought through each screen down to the finest details, always keeping in mind that users interacting with a health app may be under stress, distracted, or in a hurry. Every design decision had to hold up in those conditions.
+      </p>
+
+      <div class="cs-callout green">
+        <p class="callout-label">Key takeaway</p>
+        <p>Designing for health means designing for the moments when users least want to think about design. Clarity, predictability, and native familiarity aren't nice-to-haves — they are the product.</p>
+      </div>
+
+      <a href="https://www.behance.net/gallery/194661047/Medtrack-app-Case-Study" target="_blank" rel="noopener" class="behance-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M7.443 5.35c.639 0 1.23.05 1.77.198.541.099.984.297 1.377.544.394.247.689.594.886 1.04.197.395.296.889.296 1.432 0 .593-.148 1.088-.444 1.532-.295.395-.739.74-1.33 1.037.788.198 1.378.594 1.77 1.137.394.543.591 1.186.591 1.927 0 .642-.148 1.186-.394 1.68-.247.445-.591.84-1.034 1.138-.444.296-.936.495-1.476.643-.542.099-1.083.148-1.624.148H1V5.35h6.443zm-.394 5.54c.493 0 .886-.099 1.181-.346.295-.247.443-.593.443-1.088 0-.247-.049-.494-.148-.642-.099-.197-.246-.345-.394-.444-.148-.099-.345-.148-.542-.198-.198-.05-.394-.05-.591-.05H3.93v2.767h3.119zm.148 5.787c.247 0 .492-.05.739-.099.246-.05.443-.148.64-.296.196-.148.344-.346.492-.543.099-.247.148-.544.148-.84 0-.593-.148-1.038-.493-1.334-.345-.296-.788-.444-1.378-.444H3.93v3.556h3.267zm8.321-.395c.345.346.837.494 1.476.494.444 0 .837-.099 1.182-.346.295-.247.492-.494.59-.742h2.018c-.344 1.038-.836 1.779-1.525 2.224-.64.444-1.427.69-2.314.69-.64 0-1.23-.099-1.722-.296-.493-.198-.936-.494-1.28-.84-.345-.347-.64-.79-.788-1.285-.197-.494-.296-1.038-.296-1.631 0-.593.099-1.137.296-1.63.197-.494.443-.938.788-1.285.345-.395.787-.691 1.28-.889.493-.197 1.033-.296 1.623-.296.69 0 1.28.148 1.772.394.492.247.886.593 1.182 1.038.295.444.492.94.59 1.483.099.543.099 1.088.05 1.68h-5.822c.049.691.246 1.186.59 1.532l.11.005zm2.363-4.152c-.295-.296-.738-.444-1.28-.444-.344 0-.639.05-.886.198-.246.099-.443.247-.59.395-.148.148-.247.296-.296.494-.05.148-.099.296-.099.444h3.757c-.049-.543-.295-.987-.606-1.087zm-3.513-5.935h4.592v.987h-4.592v-.987z"/></svg>
+        View project on Behance
+      </a>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER NAV -->
+<div class="cs-footer-nav">
+  <a href="index.html#work" class="arrow-link">
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 9H3M7 4l-4 5 4 5"/></svg>
+    Back to projects
+  </a>
+  <a href="mailto:eliska.soukupova.job@gmail.com" class="btn-pill">Get in touch</a>
+</div>
+
+<footer>
+  <span>© 2025 Eliška Soukupová</span>
+  <span>Brno, CZ — UX/UI Design</span>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">×</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</div>
+
+<script>
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbCaption = document.getElementById('lightbox-caption');
+
+  document.querySelectorAll('.img-zoomable').forEach(img => {
+    img.addEventListener('click', () => {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCaption.textContent = img.dataset.caption || '';
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const sections = document.querySelectorAll('.cs-section[id]');
+  const sideLinks = document.querySelectorAll('.sidebar-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 140) current = s.id; });
+    sideLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }, { passive: true });
+</script>
+</body>
+</html>

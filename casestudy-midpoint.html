@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Suggestions for Mappings · midPoint · Eliška Soukupová</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:            #0D1117;
+  --surface:       #161B27;
+  --surface-2:     #1C2333;
+  --accent:        #2D64F1;
+  --accent-hover:  #4F7FF5;
+  --accent-light:  #B9D0F8;
+  --accent-purple: #7C6FCD;
+  --accent-purple-light: rgba(124,111,205,0.12);
+  --accent-green:  #1DB37A;
+  --accent-green-light: rgba(29,179,122,0.1);
+  --white:         #FFFFFF;
+  --text:          #E8EDF5;
+  --text-muted:    #5A6A85;
+  --border:        rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.15);
+  --radius:        20px;
+  --radius-sm:     10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(13,17,23,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  text-decoration: none;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+/* ─── CAPTION ─────────────────────────────────────── */
+.caption {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.caption::before {
+  content: '';
+  display: inline-block;
+  width: 18px; height: 1px;
+  background: var(--accent);
+}
+.caption.purple { color: var(--accent-purple); }
+.caption.purple::before { background: var(--accent-purple); }
+.caption.green { color: var(--accent-green); }
+.caption.green::before { background: var(--accent-green); }
+
+/* ─── BACK LINK ───────────────────────────────────── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s, gap 0.2s;
+  margin-bottom: 36px;
+}
+.back-link:hover { color: var(--accent-light); gap: 12px; }
+.back-link svg { width: 16px; height: 16px; }
+
+/* ─── HERO ────────────────────────────────────────── */
+.cs-hero {
+  padding: 160px 60px 100px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+.cs-hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -300px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(45,100,241,0.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cs-hero-inner { position: relative; z-index: 1; }
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.hero-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+  border: 1px solid rgba(45,100,241,0.18);
+  background: rgba(45,100,241,0.08);
+  color: var(--accent-light);
+}
+.hero-tag.purple {
+  border-color: rgba(124,111,205,0.2);
+  background: rgba(124,111,205,0.1);
+  color: #C4BAFF;
+}
+
+.cs-hero h1 {
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+.cs-hero h1 em { font-style: normal; color: var(--accent); }
+
+.cs-hero-sub {
+  font-size: clamp(17px, 2vw, 20px);
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 640px;
+  margin-bottom: 56px;
+}
+
+/* Meta row */
+.cs-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  max-width: 820px;
+}
+.cs-meta-item {
+  flex: 1;
+  min-width: 150px;
+  padding: 20px 28px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.cs-meta-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.cs-meta-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+}
+
+/* ─── COVER IMAGE ─────────────────────────────────── */
+.cs-cover {
+  padding: 0 60px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.cs-cover-inner {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0.45;
+}
+.cs-cover-inner svg { width: 40px; height: 40px; stroke: var(--text-muted); fill: none; stroke-width: 1; }
+.cs-cover-inner span { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 0.08em; }
+.cs-cover-img {
+  opacity: 1;
+  background: var(--surface);
+  aspect-ratio: unset;
+}
+.cs-cover-img img {
+  width: 100%;
+  display: block;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+/* ─── BODY LAYOUT ─────────────────────────────────── */
+.cs-body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px 120px;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* Sticky sidebar */
+.cs-sidebar {
+  position: sticky;
+  top: 100px;
+}
+.sidebar-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidebar-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 0 6px 14px;
+  margin-left: -14px;
+  border-left: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  line-height: 1.4;
+}
+.sidebar-links a:hover,
+.sidebar-links a.active {
+  color: var(--white);
+  border-left-color: var(--accent);
+}
+
+/* Main column */
+.cs-main { min-width: 0; }
+
+/* ─── SECTION ─────────────────────────────────────── */
+.cs-section {
+  margin-bottom: 80px;
+  scroll-margin-top: 100px;
+}
+.cs-section h2 {
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.cs-section p {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+.cs-section p:last-child { margin-bottom: 0; }
+.cs-section strong { color: var(--text); font-weight: 600; }
+.cs-section em { font-style: italic; color: var(--text); }
+
+/* ─── CHALLENGE LIST ──────────────────────────────── */
+.challenge-list {
+  list-style: none;
+  margin: 28px 0;
+}
+.challenge-list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.challenge-list li:first-child { border-top: 1px solid var(--border); }
+.ch-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ch-text { font-size: 15px; color: var(--text-muted); line-height: 1.75; }
+.ch-text strong { display: block; font-weight: 700; color: var(--text); margin-bottom: 4px; font-size: 15px; }
+
+/* ─── CALLOUT / INSIGHT ───────────────────────────── */
+.cs-callout {
+  border-left: 3px solid var(--accent);
+  background: rgba(45,100,241,0.05);
+  padding: 20px 28px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 28px 0;
+}
+.cs-callout.purple {
+  border-left-color: var(--accent-purple);
+  background: var(--accent-purple-light);
+}
+.cs-callout.green {
+  border-left-color: var(--accent-green);
+  background: var(--accent-green-light);
+}
+.cs-callout .callout-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+.cs-callout.purple .callout-label { color: var(--accent-purple); }
+.cs-callout.green .callout-label { color: var(--accent-green); }
+.cs-callout p {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ─── PULL QUOTE ──────────────────────────────────── */
+blockquote {
+  font-size: 19px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--white);
+  line-height: 1.5;
+  max-width: 600px;
+  margin: 36px 0;
+  padding-left: 24px;
+  border-left: 3px solid var(--accent);
+}
+
+/* ─── IMAGE PLACEHOLDER ───────────────────────────── */
+.cs-img {
+  width: 100%;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin: 28px 0;
+}
+.cs-img > img {
+  width: 100%;
+  display: block;
+}
+.cs-img-inner {
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0.4;
+}
+.cs-img-inner svg { width: 32px; height: 32px; stroke: var(--text-muted); fill: none; stroke-width: 1; }
+.cs-img-inner span { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.08em; }
+.cs-img-caption {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.cs-img-caption::before {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+.cs-img-caption em { font-style: normal; font-weight: 600; color: var(--text); }
+
+/* ─── 3-COLUMN STATES GRID ────────────────────────── */
+.states-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 28px 0;
+}
+.state-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.state-card:hover { border-color: var(--border-strong); }
+.state-card-img {
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  opacity: 0.5;
+}
+.state-card-img svg { width: 28px; height: 28px; stroke: var(--text-muted); fill: none; stroke-width: 1; }
+.state-card > img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  object-position: top;
+}
+.state-label {
+  padding: 16px 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.4;
+}
+.state-label-text { display: flex; flex-direction: column; gap: 4px; }
+.state-label-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.state-label-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.state-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.state-num.purple { background: var(--accent-purple); }
+.state-num.green { background: var(--accent-green); }
+
+/* ─── SPLIT VISUAL ────────────────────────────────── */
+.split-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 28px 0;
+}
+.split-half {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.split-label {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.split-label.after { color: var(--accent-green); background: var(--accent-green-light); }
+.split-img {
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.35;
+}
+.split-img svg { width: 28px; height: 28px; stroke: var(--text-muted); fill: none; stroke-width: 1; }
+.split-half > img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* ─── OUTCOMES ────────────────────────────────────── */
+.outcomes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 28px 0;
+}
+.outcome-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 28px;
+  transition: border-color 0.2s;
+}
+.outcome-card:hover { border-color: var(--border-strong); }
+.outcome-num {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.outcome-num.purple { color: var(--accent-purple); }
+.outcome-num.green { color: var(--accent-green); }
+.outcome-num.white { color: var(--white); }
+.outcome-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ─── DIVIDER ─────────────────────────────────────── */
+.cs-divider { height: 1px; background: var(--border); margin: 64px 0; }
+
+/* ─── FOOTER NAV ──────────────────────────────────── */
+.cs-footer-nav {
+  border-top: 1px solid var(--border);
+  padding: 48px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  transition: gap 0.2s, color 0.2s;
+}
+.arrow-link:hover { color: var(--white); gap: 14px; }
+.arrow-link svg { width: 18px; height: 18px; transition: transform 0.2s; }
+.arrow-link:hover svg { transform: translateX(4px); }
+.arrow-link.back:hover svg { transform: translateX(-4px); }
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--white);
+  padding: 14px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-pill:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+/* ─── FOOTER ──────────────────────────────────────── */
+footer {
+  padding: 28px 60px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+footer span {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* ─── SCROLL REVEAL ───────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .cs-hero { padding: 120px 24px 80px; }
+  .cs-cover { padding: 0 24px 60px; }
+  .cs-body { grid-template-columns: 1fr; padding: 0 24px 80px; gap: 0; }
+  .cs-sidebar { display: none; }
+  .states-grid { grid-template-columns: 1fr; }
+  .split-visual { grid-template-columns: 1fr; }
+  .outcomes-grid { grid-template-columns: 1fr; }
+  .cs-footer-nav { padding: 40px 24px; flex-direction: column; gap: 20px; align-items: flex-start; }
+  footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Eliška Soukupová</a>
+  <ul class="nav-links">
+    <li><a href="index.html#work">Projekty</a></li>
+    <li><a href="index.html#about">O mně</a></li>
+    <li><a href="index.html#contact">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="cs-hero reveal">
+  <div class="cs-hero-inner">
+    <a href="index.html#work" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 8H3M7 4l-4 4 4 4"/></svg>
+      Back to projects
+    </a>
+
+    <p class="caption">Case Study · 01</p>
+
+    <div class="hero-tags">
+      <span class="hero-tag">Product Design</span>
+      <span class="hero-tag">Enterprise UX</span>
+      <span class="hero-tag purple">AI Feature</span>
+    </div>
+
+    <h1>AI Suggestions for<br>Mappings in <em>midPoint</em></h1>
+
+    <p class="cs-hero-sub">
+      Designing an AI-assisted workflow that guides users through complex identity attribute mapping — from empty canvas to a fully structured, hierarchical configuration.
+    </p>
+
+    <div class="cs-meta-row">
+      <div class="cs-meta-item">
+        <p class="cs-meta-label">Project</p>
+        <p class="cs-meta-value">midPoint · <a href="https://vaia.gov.sk/sk/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">VAIA</a></p>
+      </div>
+      <div class="cs-meta-item">
+        <p class="cs-meta-label">Role</p>
+        <p class="cs-meta-value">Product Designer</p>
+      </div>
+      <div class="cs-meta-item">
+        <p class="cs-meta-label">Focus</p>
+        <p class="cs-meta-value">UX Flow · HiFi Design</p>
+      </div>
+      <div class="cs-meta-item">
+        <p class="cs-meta-label">Context</p>
+        <p class="cs-meta-value">New AI Feature</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COVER -->
+<div class="cs-cover reveal">
+  <div class="cs-cover-inner cs-cover-img">
+    <img src="img/Scene 13-1.png" alt="AI Suggestions for Mappings — midPoint mockup">
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="cs-body">
+
+  <!-- SIDEBAR -->
+  <aside class="cs-sidebar">
+    <p class="sidebar-label">Obsah</p>
+    <div class="sidebar-links">
+      <a href="#context">Context</a>
+      <a href="#challenge">The Challenge</a>
+      <a href="#ai-flow">AI Suggestion Flow</a>
+      <a href="#hierarchy">Mapping Hierarchy</a>
+      <a href="#simulations">Simulations</a>
+      <a href="#structure">Defining Structure</a>
+      <a href="#outcomes">Outcomes</a>
+      <a href="#reflection">Reflection</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="cs-main">
+
+    <!-- CONTEXT -->
+    <div class="cs-section reveal" id="context">
+      <p class="caption">Context</p>
+      <h2>What is midPoint?</h2>
+      <p>
+        midPoint is an open-source Identity Governance &amp; Administration (IGA) platform used by enterprises to manage user identities, roles, and access rights across dozens of connected systems. Under the <a href="https://vaia.gov.sk/sk/" target="_blank" rel="noopener" style="color:var(--accent-light);text-decoration:underline;text-underline-offset:3px;">VAIA</a> initiative, the team was integrating new AI capabilities into the product — starting with <strong>mappings</strong>: the rules that define how identity data flows between a source connector and target objects.
+      </p>
+      <p>
+        Mappings are the heart of midPoint. Every attribute on every user object — name, email, department, role — is shaped by mapping rules. Getting them right is critical, time-consuming, and deeply technical.
+      </p>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- CHALLENGE -->
+    <div class="cs-section reveal" id="challenge">
+      <p class="caption">The Challenge</p>
+      <h2>Fitting complexity into a coherent space</h2>
+      <p>
+        The core design challenge was not simply "add an AI button." It was understanding a deeply layered domain and making it navigable.
+      </p>
+
+      <ul class="challenge-list">
+        <li>
+          <span class="ch-icon">🌳</span>
+          <div class="ch-text">
+            <strong>Inventing the tree: main → submapping → subsubmapping</strong>
+            Until this project, mappings were flat. I had to design and validate a new hierarchical model — where a mapping can own sub-mappings which can themselves have children — and make this comprehensible to users who didn't know it existed yet.
+          </div>
+        </li>
+        <li>
+          <span class="ch-icon">🤖</span>
+          <div class="ch-text">
+            <strong>AI suggestions that earn trust</strong>
+            The AI generates mapping proposals automatically. But users needed to understand what was suggested, why, and have full control to accept, edit, or dismiss each suggestion — without feeling overwhelmed or bypassed.
+          </div>
+        </li>
+        <li>
+          <span class="ch-icon">⚖️</span>
+          <div class="ch-text">
+            <strong>Two editing paradigms in one product</strong>
+            Some users think in tables. Others think spatially. The design needed to support both: a structured table/form view AND a canvas-based editor — two entry points to the same underlying configuration.
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- AI FLOW -->
+    <div class="cs-section reveal" id="ai-flow">
+      <p class="caption">Design Solution · Part 1</p>
+      <h2>A clear AI suggestion flow: see it, review it, apply it</h2>
+      <p>
+        The first design challenge was making the AI feel like a helpful collaborator, not a black box. I designed a three-stage flow: the system detects unmapped attributes, the AI generates proposals, and the user reviews and applies them individually or in bulk.
+      </p>
+
+      <div class="cs-callout purple">
+        <p class="callout-label">Design principle</p>
+        <p>Every AI suggestion must be reviewable, editable, and dismissible. The user is always in control — the AI is a starting point, not a final answer.</p>
+      </div>
+
+      <div class="states-grid">
+        <div class="state-card">
+          <img src="img/generate.png" alt="Generate AI Suggestion — empty mapping canvas">
+          <div class="state-label">
+            <span class="state-num">1</span>
+            <div class="state-label-text">
+              <span class="state-label-title">Generate AI Suggestion</span>
+              <span class="state-label-desc">The connector is configured but no mappings exist yet. The system detects unmapped attributes and prompts the user to trigger AI-generated proposals.</span>
+            </div>
+          </div>
+        </div>
+        <div class="state-card">
+          <img src="img/bod 2 - review suggestion.png" alt="Review Suggestion — AI proposals listed">
+          <div class="state-label">
+            <span class="state-num purple">2</span>
+            <div class="state-label-text">
+              <span class="state-label-title">Review Suggestion</span>
+              <span class="state-label-desc">AI-generated mapping proposals appear inline. Each suggestion shows the source attribute, target mapping, and confidence level — the user can edit, dismiss, or accept individually before committing.</span>
+            </div>
+          </div>
+        </div>
+        <div class="state-card">
+          <img src="img/confirmed-mapping.png" alt="Accept Suggestion — mapping applied and validated">
+          <div class="state-label">
+            <span class="state-num green">3</span>
+            <div class="state-label-text">
+              <span class="state-label-title">Accept Suggestion</span>
+              <span class="state-label-desc">Before committing, the user sees a detailed preview of the selected suggestion — source, target, and transformation logic. A single click on Apply confirms the mapping and writes it into the configuration.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- HIERARCHY -->
+    <div class="cs-section reveal" id="hierarchy">
+      <p class="caption">Design Solution · Part 2</p>
+      <h2>Designing the hierarchy: mapping trees</h2>
+      <p>
+        The most complex part of this project was inventing the visual language for a three-level mapping hierarchy that didn't previously exist in midPoint's UI. A mapping can now have sub-mappings, which can themselves contain sub-sub-mappings — each level inheriting context from its parent but operating independently.
+      </p>
+
+      <blockquote>
+        "How do you show a tree inside a table, without losing either the structure or the data?"
+      </blockquote>
+
+      <p>
+        My solution was a progressive disclosure model: the top-level mapping is always visible. Sub-mappings expand in-line with indentation and visual grouping cues. Sub-sub-mappings only appear when the parent sub-mapping is expanded — keeping the interface manageable at every level of detail.
+      </p>
+
+      <div class="cs-callout">
+        <p class="callout-label">Key insight</p>
+        <p>Users needed to see where they were in the hierarchy at all times. I introduced persistent breadcrumb-style context markers and color-coded indentation so the depth of a mapping was always immediately legible.</p>
+      </div>
+
+      <div class="cs-img">
+        <img src="img/tree 1.png" alt="Mapping hierarchy tree — three levels of nested mappings in midPoint">
+        <div class="cs-img-caption">
+          <em>Mapping hierarchy in context</em> — three levels of nesting visible in a single table view. Indentation and grouping cues communicate depth without losing the data.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- SIMULATIONS -->
+    <div class="cs-section reveal" id="simulations">
+      <p class="caption">Design Solution · Part 3</p>
+      <h2>Simulations: test before you commit</h2>
+      <p>
+        Mappings can affect thousands of user accounts across connected systems. A misconfigured mapping rule can have serious cascading effects. I designed a simulation feature that lets users test their mapping configuration against real data before activating it — reducing the risk of unintended changes in production.
+      </p>
+      <p>
+        The simulation wizard guides users through selecting a scope, running the simulation, and reviewing the projected changes — all before a single real object is modified.
+      </p>
+
+      <div class="cs-img">
+        <img src="img/simulation main.png" alt="Simulation results — detail screen showing all mapping states">
+        <div class="cs-img-caption">
+          <em>Simulation results detail</em> — all necessary outcome states displayed, including error and not-applied, so users can evaluate the full impact of a mapping before committing to production.
+        </div>
+      </div>
+
+      <div class="split-visual">
+        <div class="split-half">
+          <div class="split-label">Modal window for selecting a simulation sample and running the simulation</div>
+          <div style="overflow:hidden; aspect-ratio:4/3;">
+            <img src="img/modal.png" alt="Modal window for selecting simulation sample and running simulation" style="width:100%; display:block; transform:scale(1.35); transform-origin:center 25%;">
+          </div>
+        </div>
+        <div class="split-half">
+          <div class="split-label">Error state — simulation failed</div>
+          <div style="overflow:hidden; aspect-ratio:4/3;">
+            <img src="img/fail.png" alt="Error state after running simulation" style="width:100%; display:block; transform:scale(1.45); transform-origin:center 22%;">
+          </div>
+        </div>
+      </div>
+      <div class="cs-callout">
+        <p class="callout-label">Design decision</p>
+        <p>Error states in identity management are not edge cases — a failed simulation is a critical signal that must be communicated clearly before anything reaches production. Designing it as a first-class scenario ensures users understand exactly what went wrong and have a clear path forward.</p>
+      </div>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- STRUCTURE -->
+    <div class="cs-section reveal" id="structure">
+      <p class="caption">Design Solution · Part 4</p>
+      <h2>Defining structure: the foundation of every mapping</h2>
+      <p>
+        Before AI suggestions can be generated, the user needs to define the object class and connector structure. I designed this foundational flow as a progressive setup wizard — guiding users through the necessary configuration steps before the AI can kick in.
+      </p>
+
+      <div class="cs-img">
+        <img src="img/structure.png" alt="Defining structure — object class and connector setup wizard">
+        <div class="cs-img-caption">
+          <em>Configuration canvas</em> — a visual representation of attribute and sub-attribute connections that helps users define complex structures at a glance. The canvas-based approach makes configuration accessible even to non-expert administrators.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- OUTCOMES -->
+    <div class="cs-section reveal" id="outcomes">
+      <p class="caption">Outcomes</p>
+      <h2>What this project achieved</h2>
+      <p>
+        This project resulted in a complete new feature set for midPoint — and a new design logic for handling hierarchical complexity in enterprise UX.
+      </p>
+
+      <div class="outcomes-grid">
+        <div class="outcome-card">
+          <div class="outcome-num">3×</div>
+          <p>Mapping hierarchy levels — main, sub, and sub-sub — now legible and navigable in a single table view.</p>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-num purple">AI+</div>
+          <p>First AI-assisted workflow in midPoint — designed with full user control, reviewability, and opt-out at every step.</p>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-num green">2</div>
+          <p>Editing paradigms supported: structured table/form view and canvas-based visual editor for the same configuration.</p>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-num white">✓</div>
+          <p>Simulation feature reduces risk of mapping errors in production — users can validate changes before they affect live identities.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- REFLECTION -->
+    <div class="cs-section reveal" id="reflection">
+      <p class="caption">Reflection</p>
+      <h2>What I learned</h2>
+      <p>
+        This project pushed me to become a domain expert first, designer second. I couldn't design a mapping hierarchy until I truly understood what mappings <em>are</em> — how attribute values flow, how sub-expressions nest, what makes a configuration correct or broken.
+      </p>
+      <p>
+        The biggest design breakthrough was realising that the tree structure wasn't a visual problem — it was a mental model problem. Once I stopped thinking about indentation and started thinking about <em>how users reason about inheritance</em>, the layout fell into place naturally.
+      </p>
+
+      <div class="cs-callout green">
+        <p class="callout-label">Key takeaway</p>
+        <p>In enterprise UX, the hardest part is often not the UI — it's earning deep enough domain knowledge to know what the UI should even be.</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER NAV -->
+<div class="cs-footer-nav">
+  <a href="index.html#work" class="arrow-link back">
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 9H3M7 4l-4 5 4 5"/></svg>
+    Zpět na projekty
+  </a>
+  <a href="mailto:eliska.soukupova.job@gmail.com" class="btn-pill">Napsat mi</a>
+</div>
+
+<footer>
+  <span>© 2025 Eliška Soukupová</span>
+  <span>Brno, CZ — UX/UI Design</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Active sidebar
+  const sections = document.querySelectorAll('.cs-section[id]');
+  const sideLinks = document.querySelectorAll('.sidebar-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 140) current = s.id; });
+    sideLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }, { passive: true });
+</script>
+</body>
+</html>

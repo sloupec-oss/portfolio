@@ -5,870 +5,1026 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eliška Soukupová — UX/UI Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --navy: #0D1B2A;
-    --navy-mid: #1A2E42;
-    --navy-light: #243B55;
-    --pink: #E8407A;
-    --pink-light: #F472A0;
-    --pink-muted: #F4C0D1;
-    --cream: #F5F0E8;
-    --cream-dark: #EDE5D8;
-    --text-light: #F5F0E8;
-    --text-muted: #8FA3B8;
-    --text-dark: #0D1B2A;
-    --border: rgba(245,240,232,0.12);
-    --border-strong: rgba(245,240,232,0.25);
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Instrument Sans', sans-serif;
-    background: var(--navy);
-    color: var(--text-light);
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 20px 60px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(13,27,42,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 0.5px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    color: var(--pink);
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 36px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-size: 13px;
-    color: var(--text-muted);
-    text-decoration: none;
-    letter-spacing: 0.04em;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--text-light); }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 120px 60px 80px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -200px; right: -200px;
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(232,64,122,0.12) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero::after {
-    content: '';
-    position: absolute;
-    bottom: -100px; left: 20%;
-    width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(24,95,165,0.10) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-inner {
-    max-width: 1100px;
-    width: 100%;
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    color: var(--pink);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 28px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .hero-tag::before {
-    content: '';
-    display: inline-block;
-    width: 32px;
-    height: 1px;
-    background: var(--pink);
-  }
-
-  .hero-name {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(52px, 8vw, 96px);
-    line-height: 1.0;
-    color: var(--cream);
-    margin-bottom: 8px;
-  }
-
-  .hero-name em {
-    font-style: italic;
-    color: var(--pink);
-  }
-
-  .hero-subtitle {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(28px, 4vw, 52px);
-    color: var(--text-muted);
-    font-weight: 400;
-    margin-bottom: 40px;
-    line-height: 1.2;
-  }
-
-  .hero-bio {
-    max-width: 560px;
-    font-size: 16px;
-    color: var(--text-muted);
-    line-height: 1.8;
-    margin-bottom: 48px;
-  }
-
-  .hero-bio strong {
-    color: var(--cream);
-    font-weight: 500;
-  }
-
-  .hero-cta {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--pink);
-    color: white;
-    padding: 14px 28px;
-    border-radius: 4px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    transition: background 0.2s, transform 0.15s;
-  }
-
-  .btn-primary:hover {
-    background: var(--pink-light);
-    transform: translateY(-1px);
-  }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border: 0.5px solid var(--border-strong);
-    color: var(--cream);
-    padding: 14px 28px;
-    border-radius: 4px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 0.02em;
-    transition: border-color 0.2s, transform 0.15s;
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--cream);
-    transform: translateY(-1px);
-  }
-
-  /* SECTION BASE */
-  section { padding: 120px 60px; }
-
-  .section-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--pink);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-bottom: 60px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .section-label::after {
-    content: '';
-    flex: 1;
-    max-width: 80px;
-    height: 0.5px;
-    background: var(--border-strong);
-  }
-
-  /* WORK SECTION */
-  #work { background: var(--navy); }
-
-  .work-grid {
-    max-width: 1100px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .case-study {
-    background: var(--navy-mid);
-    border: 0.5px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    transition: border-color 0.3s;
-    cursor: pointer;
-  }
-
-  .case-study:hover {
-    border-color: var(--border-strong);
-  }
-
-  .case-study:hover .cs-image-placeholder {
-    opacity: 0.9;
-  }
-
-  .case-study-content {
-    padding: 56px 48px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .cs-meta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 28px;
-  }
-
-  .cs-number {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--pink);
-    letter-spacing: 0.1em;
-  }
-
-  .cs-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 2px;
-    background: rgba(232,64,122,0.12);
-    color: var(--pink-light);
-  }
-
-  .cs-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 32px;
-    line-height: 1.15;
-    color: var(--cream);
-    margin-bottom: 8px;
-  }
-
-  .cs-company {
-    font-size: 13px;
-    color: var(--text-muted);
-    letter-spacing: 0.04em;
-    margin-bottom: 24px;
-  }
-
-  .cs-focus {
-    font-size: 13px;
-    color: var(--pink-muted);
-    font-family: 'DM Mono', monospace;
-    letter-spacing: 0.06em;
-    margin-bottom: 24px;
-    line-height: 1.6;
-  }
-
-  .cs-body {
-    font-size: 15px;
-    color: var(--text-muted);
-    line-height: 1.85;
-    margin-bottom: 40px;
-    flex: 1;
-  }
-
-  .cs-body p + p { margin-top: 16px; }
-
-  .cs-read-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--cream);
-    text-decoration: none;
-    letter-spacing: 0.04em;
-    border-bottom: 0.5px solid var(--border-strong);
-    padding-bottom: 2px;
-    width: fit-content;
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  .cs-read-more:hover {
-    color: var(--pink);
-    border-color: var(--pink);
-  }
-
-  .cs-image-area {
-    background: var(--navy-light);
-    position: relative;
-    min-height: 480px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .cs-image-placeholder {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    opacity: 0.6;
-    transition: opacity 0.3s;
-  }
-
-  .cs-image-placeholder svg {
-    width: 40px;
-    height: 40px;
-    stroke: var(--text-muted);
-    fill: none;
-    stroke-width: 1;
-  }
-
-  .cs-image-placeholder span {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
-  }
-
-  /* Real image support */
-  .cs-image-area img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    inset: 0;
-  }
-
-  /* alternating layout */
-  .case-study:nth-child(even) {
-    direction: rtl;
-  }
-  .case-study:nth-child(even) > * {
-    direction: ltr;
-  }
-
-  /* ABOUT */
-  #about {
-    background: var(--navy-mid);
-    border-top: 0.5px solid var(--border);
-    border-bottom: 0.5px solid var(--border);
-  }
-
-  .about-grid {
-    max-width: 1100px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
-
-  .about-text h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 44px;
-    line-height: 1.1;
-    color: var(--cream);
-    margin-bottom: 28px;
-  }
-
-  .about-text h2 em {
-    font-style: italic;
-    color: var(--pink);
-  }
-
-  .about-text p {
-    font-size: 16px;
-    color: var(--text-muted);
-    line-height: 1.9;
-    margin-bottom: 20px;
-  }
-
-  .about-text p strong {
-    color: var(--cream);
-    font-weight: 500;
-  }
-
-  .about-right {}
-
-  .skills-block {
-    margin-bottom: 48px;
-  }
-
-  .skills-block h3 {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--pink);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-
-  .skill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .skill-pill {
-    font-size: 13px;
-    color: var(--cream);
-    background: rgba(245,240,232,0.06);
-    border: 0.5px solid var(--border);
-    padding: 6px 14px;
-    border-radius: 2px;
-    letter-spacing: 0.02em;
-    transition: background 0.2s, border-color 0.2s;
-  }
-
-  .skill-pill:hover {
-    background: rgba(232,64,122,0.1);
-    border-color: rgba(232,64,122,0.3);
-  }
-
-  .timeline {
-    border-left: 0.5px solid var(--border-strong);
-    padding-left: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-
-  .timeline-item {}
-
-  .timeline-date {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--pink);
-    letter-spacing: 0.08em;
-    margin-bottom: 4px;
-  }
-
-  .timeline-role {
-    font-size: 15px;
-    color: var(--cream);
-    font-weight: 500;
-    margin-bottom: 2px;
-  }
-
-  .timeline-company {
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-
-  /* CONTACT */
-  #contact {
-    background: var(--navy);
-    text-align: center;
-  }
-
-  .contact-inner {
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  .contact-inner h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 52px;
-    line-height: 1.1;
-    color: var(--cream);
-    margin-bottom: 20px;
-  }
-
-  .contact-inner h2 em {
-    font-style: italic;
-    color: var(--pink);
-  }
-
-  .contact-inner p {
-    font-size: 16px;
-    color: var(--text-muted);
-    line-height: 1.8;
-    margin-bottom: 48px;
-  }
-
-  .contact-links {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  /* FOOTER */
-  footer {
-    padding: 32px 60px;
-    border-top: 0.5px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  footer span {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-  }
-
-  /* DETAIL PANEL (expandable case study) */
-  .cs-detail {
-    display: none;
-    grid-column: 1 / -1;
-    padding: 0 48px 56px;
-    border-top: 0.5px solid var(--border);
-  }
-
-  .case-study.expanded .cs-detail {
-    display: block;
-  }
-
-  .cs-detail-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 32px;
-    padding-top: 48px;
-  }
-
-  .cs-detail-block h4 {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--pink);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .cs-detail-block p {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.85;
-  }
-
-  /* SCROLL REVEAL */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 900px) {
-    nav { padding: 16px 24px; }
-    section { padding: 80px 24px; }
-    .hero { padding: 100px 24px 60px; }
-    .case-study { grid-template-columns: 1fr; }
-    .case-study:nth-child(even) { direction: ltr; }
-    .cs-image-area { min-height: 260px; }
-    .about-grid { grid-template-columns: 1fr; gap: 48px; }
-    .cs-detail-grid { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 12px; text-align: center; }
-  }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:            #0D1117;
+  --surface:       #161B27;
+  --surface-2:     #1C2333;
+  --accent:        #2D64F1;
+  --accent-hover:  #4F7FF5;
+  --accent-light:  #B9D0F8;
+  --white:         #FFFFFF;
+  --text:          #E8EDF5;
+  --text-muted:    #5A6A85;
+  --border:        rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.15);
+  --radius:        20px;
+  --radius-sm:     10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(13,17,23,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  text-decoration: none;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+/* ─── HERO ────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 60px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -300px; right: -200px;
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(45,100,241,0.09) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Tag pills */
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.hero-tag-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  padding: 6px 14px;
+  border-radius: 50px;
+}
+
+/* Main heading */
+.hero-heading {
+  font-size: clamp(52px, 7.5vw, 96px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+
+.hero-heading .accent { color: var(--accent); }
+
+/* Inline photo in heading */
+.inline-photo {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin: 0 8px -4px;
+  border: 2px solid rgba(45,100,241,0.5);
+  background: url('img/1765199079899.jpeg') center 22% / 120% auto no-repeat;
+  flex-shrink: 0;
+}
+
+.hero-subtitle {
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 500;
+  color: var(--text-muted);
+  max-width: 600px;
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.hero-bio {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 540px;
+  line-height: 1.85;
+  margin-bottom: 48px;
+}
+
+.hero-bio strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* CTA buttons */
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 80px;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--white);
+  padding: 16px 32px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-pill:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  transition: gap 0.2s, color 0.2s;
+}
+.arrow-link:hover {
+  color: var(--white);
+  gap: 14px;
+}
+.arrow-link svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s;
+}
+.arrow-link:hover svg { transform: translateX(4px); }
+
+/* ─── MARQUEE ─────────────────────────────────────── */
+.marquee-wrap {
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+  padding: 20px 0;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 32px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.marquee-item::before {
+  content: '·';
+  color: var(--accent);
+  font-size: 18px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* ─── SECTION SHARED ──────────────────────────────── */
+section { padding: 120px 60px; }
+
+.section-inner { max-width: 1100px; margin: 0 auto; }
+
+.caption {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.caption::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.section-heading {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-bottom: 64px;
+}
+.section-heading em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* ─── WORK ────────────────────────────────────────── */
+#work { background: var(--bg); }
+
+.work-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.cs-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transition: border-color 0.25s, transform 0.25s;
+  cursor: pointer;
+}
+.cs-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+/* Alternating */
+.cs-card:nth-child(even) { direction: rtl; }
+.cs-card:nth-child(even) > * { direction: ltr; }
+
+.cs-body-wrap {
+  padding: 52px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cs-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.cs-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+.cs-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+  background: rgba(45,100,241,0.1);
+  color: var(--accent-light);
+  border: 1px solid rgba(45,100,241,0.2);
+}
+
+.cs-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.cs-company {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.cs-focus {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--accent-light);
+  opacity: 0.7;
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+
+.cs-text {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.85;
+  margin-bottom: 28px;
+  flex: 1;
+}
+.cs-text p + p { margin-top: 12px; }
+
+/* Insight / result box */
+.cs-insight {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 20px 24px;
+  margin-bottom: 36px;
+}
+
+.cs-insight-kicker {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.cs-insight-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* Read more arrow link */
+.cs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  transition: gap 0.2s, color 0.2s;
+}
+.cs-link:hover { color: var(--accent-light); gap: 14px; }
+.cs-link svg { width: 18px; height: 18px; }
+
+/* Image area */
+.cs-visual {
+  background: var(--surface-2);
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0.35;
+  transition: opacity 0.3s;
+  position: absolute;
+  inset: 0;
+}
+.cs-card:hover .cs-placeholder { opacity: 0.55; }
+
+.cs-placeholder svg {
+  width: 36px; height: 36px;
+  stroke: var(--text-muted);
+  fill: none;
+  stroke-width: 1;
+}
+.cs-placeholder span {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.cs-visual img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  position: absolute;
+  inset: 0;
+}
+#cs2 .cs-visual img {
+  object-fit: contain;
+  object-position: center;
+  background: var(--surface-2);
+}
+
+/* Expandable detail */
+.cs-detail {
+  display: none;
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--border);
+  padding: 48px;
+}
+.cs-card.expanded .cs-detail { display: block; }
+
+.cs-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.cs-detail-block h4 {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.cs-detail-block p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.85;
+}
+
+/* ─── ABOUT ───────────────────────────────────────── */
+#about {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+.about-text p strong { color: var(--text); font-weight: 600; }
+
+.about-photos {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 48px;
+}
+.about-photo-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+}
+.about-photo-card img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+}
+.about-photo-caption {
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.04em;
+}
+
+.skills-section { margin-bottom: 44px; }
+
+.skills-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-chip {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-strong);
+  padding: 7px 16px;
+  border-radius: 50px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.skill-chip:hover {
+  background: rgba(45,100,241,0.12);
+  border-color: rgba(45,100,241,0.3);
+  color: var(--accent-light);
+}
+
+/* Timeline */
+.timeline {
+  border-left: 1px solid var(--border-strong);
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.tl-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.tl-role {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+.tl-company {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ─── CONTACT ─────────────────────────────────────── */
+#contact {
+  background: var(--bg);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#contact::before {
+  content: '';
+  position: absolute;
+  bottom: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(45,100,241,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.contact-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-inner .section-heading { margin-bottom: 20px; }
+
+.contact-inner p {
+  font-size: 17px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 48px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  color: var(--white);
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.social-link:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-2px);
+}
+
+.btn-pill-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+  padding: 15px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.btn-pill-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+/* ─── FOOTER ──────────────────────────────────────── */
+footer {
+  padding: 28px 60px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+footer span {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* ─── SCROLL REVEAL ───────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  section { padding: 80px 24px; }
+  .hero { padding: 110px 24px 0; }
+  .hero-heading { font-size: clamp(40px, 10vw, 64px); }
+  .inline-photo { width: 0.65em; height: 0.65em; }
+  .cs-card { grid-template-columns: 1fr; }
+  .cs-card:nth-child(even) { direction: ltr; }
+  .cs-visual { min-height: 240px; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .cs-detail-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 10px; text-align: center; }
+}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">ES ↗</a>
+  <a href="#" class="nav-logo">Eliška Soukupová</a>
   <ul class="nav-links">
-    <li><a href="#work">Projekty</a></li>
-    <li><a href="#about">O mně</a></li>
-    <li><a href="#contact">Kontakt</a></li>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
-    <p class="hero-tag">UX/UI Designer — Brno, CZ</p>
-    <h1 class="hero-name">Eliška<br><em>Soukupová</em></h1>
-    <p class="hero-subtitle">Systémové myšlení<br>v komplexním designu</p>
-    <p class="hero-bio">
-      Navrhuji rozhraní pro prostředí, kde na přesnosti záleží — 
-      <strong>identity management, nemocniční systémy, behaviorální aplikace.</strong> 
-      Propojuji UX výzkum, design systémy a technickou spolupráci 
-      do konzistentních produktových řešení.
+
+    <div class="hero-tags">
+      <span class="hero-tag-pill">Identity Management</span>
+      <span class="hero-tag-pill">Healthcare Systems</span>
+      <span class="hero-tag-pill">Mobile Design</span>
+    </div>
+
+    <h1 class="hero-heading">
+      Hi, I'm
+      <span class="inline-photo" role="img" aria-label="Eliška Soukupová"></span>
+      <br>Eliška, <span class="accent">UX/UI</span><br>designer.
+    </h1>
+
+    <p class="hero-subtitle">
+      Systems thinking in complex design — I craft interfaces
+      where precision matters.
     </p>
+
+    <p class="hero-bio">
+      I specialise in <strong>identity management, hospital systems
+      and behavioural applications.</strong> I connect UX research, design systems
+      and technical collaboration into consistent product solutions.
+    </p>
+
     <div class="hero-cta">
-      <a href="#work" class="btn-primary">Zobrazit projekty →</a>
-      <a href="mailto:eliska.soukupova.job@gmail.com" class="btn-secondary">Napsat email</a>
+      <a href="#work" class="btn-pill">View projects</a>
+      <a href="#about" class="arrow-link">
+        About me
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 10h12M10 4l6 6-6 6"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Figma</span>
+      <span class="marquee-item">UX Research</span>
+      <span class="marquee-item">Design Systems</span>
+      <span class="marquee-item">Prototyping</span>
+      <span class="marquee-item">AI-assisted UX</span>
+      <span class="marquee-item">Frontend Dev</span>
+      <span class="marquee-item">Claude Code</span>
+      <span class="marquee-item">GitHub</span>
+      <span class="marquee-item">Miro</span>
+      <span class="marquee-item">Adobe CC</span>
+      <span class="marquee-item">Vibecoding</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">Figma</span>
+      <span class="marquee-item">UX Research</span>
+      <span class="marquee-item">Design Systems</span>
+      <span class="marquee-item">Prototyping</span>
+      <span class="marquee-item">AI-assisted UX</span>
+      <span class="marquee-item">Frontend Dev</span>
+      <span class="marquee-item">Claude Code</span>
+      <span class="marquee-item">GitHub</span>
+      <span class="marquee-item">Miro</span>
+      <span class="marquee-item">Adobe CC</span>
+      <span class="marquee-item">Vibecoding</span>
     </div>
   </div>
 </section>
 
 <!-- WORK -->
 <section id="work">
-  <p class="section-label">Případové studie</p>
+  <div class="section-inner">
+    <p class="caption">Case Studies</p>
+    <h2 class="section-heading">Selected <em>work</em></h2>
 
-  <div class="work-grid">
+    <div class="work-list">
 
-    <!-- CS 1: Evolveum -->
-    <article class="case-study reveal" id="cs1">
-      <div class="case-study-content">
-        <div>
-          <div class="cs-meta">
-            <span class="cs-number">01</span>
-            <span class="cs-tag">Identity Management</span>
+      <!-- CS 1: Evolveum -->
+      <article class="cs-card reveal" id="cs1">
+        <div class="cs-body-wrap">
+          <div>
+            <div class="cs-meta">
+              <span class="cs-num">01</span>
+              <span class="cs-badge">Enterprise UX · AI Feature</span>
+            </div>
+            <h2 class="cs-title">AI Suggestions for Mappings — midPoint</h2>
+            <p class="cs-company">Product Designer · Evolveum · <a href="https://vaia.gov.sk/sk/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">VAIA</a> initiative · Remote</p>
+            <p class="cs-focus">UX Flow · HiFi Design · AI Integration · Mapping Hierarchy</p>
+            <div class="cs-text">
+              <p>Designing an AI-assisted workflow that guides users through complex identity attribute mapping — from empty canvas to a fully structured, hierarchical configuration.</p>
+              <p>The core challenge: making a deeply technical domain navigable without losing the power of the underlying system — and making AI feel like a collaborator, not a black box.</p>
+            </div>
+            <div class="cs-insight">
+              <p class="cs-insight-kicker">Key outcome</p>
+              <p class="cs-insight-text">First AI-assisted workflow in midPoint — full user control, reviewability, and opt-out at every step</p>
+            </div>
           </div>
-          <h2 class="cs-title">Evolveum — MidPoint</h2>
-          <p class="cs-company">Medior UX/UI Designer · Aug 2025 – přítomnost · Remote</p>
-          <p class="cs-focus">Mapping Simulation · AI integrace · Design System</p>
-          <div class="cs-body">
-            <p>Konfigurace identity managementu patří mezi operace s asymetrickým rizikovým profilem: chyba v produkčním prostředí se neprojeví okamžitě, ale propaguje se tichě napříč napojenými systémy. Systémovým problémem proto nebyla absence nástrojů, ale absence <strong style="color:var(--cream)">bezpečného iteračního prostoru</strong> uvnitř konfiguračního workflow.</p>
-            <p>Klíčovým architektonickým rozhodnutím bylo navrhnout Mapping Simulation jako vrstvu oddělenou od produkční exekuce — zvolenou kontextuálně přímo v konfiguračním flow, protože jakékoli třecí plochy mezi konfigurací a validací vedou k tomu, že uživatelé validační krok přeskočí.</p>
-            <p>Souběžně probíhala integrace AI asistence navrhující mapování. Vizuální hierarchie musela komunikovat: <em>toto je návrh, nikoli instrukce</em> — zodpovědnost zůstává na straně uživatele.</p>
-          </div>
+          <a href="casestudy-midpoint.html" class="cs-link">
+            <span>Read case study</span>
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9h12M9 3l6 6-6 6"/>
+            </svg>
+          </a>
         </div>
-        <a href="#cs1" class="cs-read-more" onclick="toggleDetail('cs1')">
-          <span id="cs1-link-text">Číst celou studii</span> ↓
-        </a>
-      </div>
-      <div class="cs-image-area">
-        <!-- VLOŽTE OBRÁZEK: nahraďte src atribut cestou k vašemu screenshotu -->
-        <!-- <img src="img/evolveum-preview.png" alt="MidPoint Mapping Simulation"> -->
-        <div class="cs-image-placeholder">
-          <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="2"/><line x1="4" y1="14" x2="36" y2="14"/><line x1="14" y1="14" x2="14" y2="36"/></svg>
-          <span>Vložte screenshot projektu</span>
+        <div class="cs-visual">
+          <img src="img/Scene 13-1.png" alt="AI Suggestions for Mappings — midPoint">
         </div>
-      </div>
-      <!-- Rozbalitelný detail -->
-      <div class="cs-detail" id="cs1-detail">
-        <div class="cs-detail-grid">
-          <div class="cs-detail-block">
-            <h4>Kontext & výzva</h4>
-            <p>Administrátor definující mapování atributů mezi heterogenními zdroji dat pracuje v prostředí, kde neexistuje přirozená zpětná vazba. Validace konfigurace probíhala zpravidla až post-hoc, analýzou důsledků. Friction není neutrální: v prostředí IDM je friction mezi záměrem a ověřením zdrojem systémového rizika.</p>
-          </div>
-          <div class="cs-detail-block">
-            <h4>Přístup & rozhodnutí</h4>
-            <p>Zvažovaly se tři umístění simulace: kontextuální integrace přímo v konfiguračním flow, modální overlay, nebo samostatná sekce. Samostatný nástroj by byl technicky čistší — zvolena však byla kontextuální integrace, protože chceme validaci jako přirozenou součást procesu, ne jako extra krok.</p>
-          </div>
-          <div class="cs-detail-block">
-            <h4>Reflexe</h4>
-            <p>Rozhraní v systémech s odloženými důsledky chyb není nástrojem pro efektivitu — je mechanismem pro řízení organizačního rizika. AI suggestion snižuje kognitivní zátěž, ale zároveň vytváří podmínky pro automation bias. Design confidence signalingu byl proto primárním, ne sekundárním úkolem.</p>
-          </div>
-        </div>
-      </div>
-    </article>
+      </article>
 
-    <!-- CS 2: ICZ -->
-    <article class="case-study reveal" id="cs2">
-      <div class="case-study-content">
-        <div>
-          <div class="cs-meta">
-            <span class="cs-number">02</span>
-            <span class="cs-tag">Healthcare Systems</span>
+      <!-- CS 2: ICZ -->
+      <article class="cs-card reveal" id="cs2">
+        <div class="cs-body-wrap">
+          <div>
+            <div class="cs-meta">
+              <span class="cs-num">02</span>
+              <span class="cs-badge">Healthcare Systems</span>
+            </div>
+            <h2 class="cs-title">ICZ a.s. — Hospital Information System</h2>
+            <p class="cs-company">UX/UI Designer · Jan 2025 – Jul 2025 · On-site</p>
+            <p class="cs-focus">Design System · API Calendar · Developer Collaboration</p>
+            <div class="cs-text">
+              <p>Hospital information systems operate in a context where UI inconsistency isn't an aesthetic failure — it's an operational risk. Clinical staff work under high cognitive load with zero tolerance for ambiguity.</p>
+              <p>The Design System was built as infrastructure, not a style guide. Token architecture covered colour semantics, typographic scale, and a component set with documented state variants.</p>
+              <p>A central API Calendar translated the technical architecture of API responses into a clinically readable scheduling interface — designed simultaneously from data and from the user.</p>
+            </div>
           </div>
-          <h2 class="cs-title">ICZ a.s. — Nemocniční IS</h2>
-          <p class="cs-company">UX/UI Designer · Jan 2025 – Jul 2025 · On-site</p>
-          <p class="cs-focus">Design System · API Kalendář · Developer Collaboration</p>
-          <div class="cs-body">
-            <p>Nemocniční informační systémy operují v kontextu, kde nekonzistence rozhraní není estetickým selháním — je provozním rizikem. Klinický personál pracuje v prostředí vysoké kognitivní zátěže a nulové tolerance k dvojznačnosti.</p>
-            <p>Design System byl budován jako infrastruktura, nikoli jako stylový průvodce. Tokenová architektura pokrývala barevnou sémantiku, typografickou škálu a sadu komponent s dokumentovanými stavovými variantami. Každá komponenta obsahuje specifikaci chování — odděluje designový záměr od designové dostupnosti.</p>
-            <p>Centrální API kalendář přeložil technickou architekturu API odpovědí do klinicky čitelného rozhraní pro plánování — design ze dvou simultánních směrů: od dat i od uživatele.</p>
+          <a href="casestudy-icz.html" class="cs-link">
+            <span>Read case study</span>
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9h12M9 3l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+        <div class="cs-visual">
+          <img src="img/Cover.png" alt="ICZ a.s. — Hospital Information System">
+        </div>
+        <div class="cs-detail" id="cs2-detail">
+          <div class="cs-detail-grid">
+            <div class="cs-detail-block">
+              <h4>Context & challenge</h4>
+              <p>On entry, the project had parallel UI components without unified token logic, with implementation divergences between modules. Developers and designers worked without a shared definitional language — inconsistency reproduced itself continuously.</p>
+            </div>
+            <div class="cs-detail-block">
+              <h4>Approach & decisions</h4>
+              <p>Decorative flexibility was deliberately excluded. The API Calendar had to prioritise clinical readability over completeness of data states — the simplified representation of API logic was not a compromise, but an intentional design choice.</p>
+            </div>
+            <div class="cs-detail-block">
+              <h4>Reflection</h4>
+              <p>A Design System in a critical environment is valuable precisely to the extent that it works without a designer in the room. The goal wasn't to build a beautiful system — it was to build one that is developer-operable in conditions where UX isn't always present.</p>
+            </div>
           </div>
         </div>
-        <a href="#cs2" class="cs-read-more" onclick="toggleDetail('cs2')">
-          <span id="cs2-link-text">Číst celou studii</span> ↓
-        </a>
-      </div>
-      <div class="cs-image-area">
-        <!-- VLOŽTE OBRÁZEK: nahraďte src atribut cestou k vašemu screenshotu -->
-        <!-- <img src="img/icz-preview.png" alt="ICZ Design System"> -->
-        <div class="cs-image-placeholder">
-          <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="2"/><rect x="8" y="8" width="10" height="10" rx="1"/><rect x="22" y="8" width="10" height="10" rx="1"/><rect x="8" y="22" width="10" height="10" rx="1"/><rect x="22" y="22" width="10" height="10" rx="1"/></svg>
-          <span>Vložte screenshot projektu</span>
-        </div>
-      </div>
-      <div class="cs-detail" id="cs2-detail">
-        <div class="cs-detail-grid">
-          <div class="cs-detail-block">
-            <h4>Kontext & výzva</h4>
-            <p>Při vstupu do projektu existovaly paralelní UI komponenty bez jednotné tokenové logiky, s implementačními odchylkami mezi moduly. Vývojáři a designéři pracovali bez sdíleného definičního jazyka — nekonzistence se neustále reprodukovala.</p>
-          </div>
-          <div class="cs-detail-block">
-            <h4>Přístup & rozhodnutí</h4>
-            <p>Záměrně byla vyloučena dekorativní flexibilita, jejíž správná aplikace by vyžadovala UX arbitráž. API Kalendář musel na několika místech upřednostnit klinickou čitelnost před úplností datových stavů — zjednodušená reprezentace API logiky nebyla kompromisem, ale záměrnou volbou.</p>
-          </div>
-          <div class="cs-detail-block">
-            <h4>Reflexe</h4>
-            <p>Design System v kritickém prostředí je hodnotný přesně v té míře, v jaké funguje bez designéra v místnosti. Cílem nebylo vytvořit hezký systém — bylo vytvořit systém, který je developersky operovatelný v podmínkách, kde UX není vždy přítomné.</p>
-          </div>
-        </div>
-      </div>
-    </article>
+      </article>
 
-    <!-- CS 3: MedTrack -->
-    <article class="case-study reveal" id="cs3">
-      <div class="case-study-content">
-        <div>
-          <div class="cs-meta">
-            <span class="cs-number">03</span>
-            <span class="cs-tag">Mobile · Cross-Platform</span>
+      <!-- CS 3: MedTrack -->
+      <article class="cs-card reveal" id="cs3">
+        <div class="cs-body-wrap">
+          <div>
+            <div class="cs-meta">
+              <span class="cs-num">03</span>
+              <span class="cs-badge">Mobile · Cross-Platform</span>
+            </div>
+            <h2 class="cs-title">MedTrack — iOS & Android</h2>
+            <p class="cs-company">UX/UI Design project · 2024</p>
+            <p class="cs-focus">Platform Architecture · Behavioral Design · Cross-Platform UX</p>
+            <div class="cs-text">
+              <p>Medication adherence is a behavioural problem that apps systematically reduce to a notification problem. MedTrack started from a different premise: the core job-to-be-done isn't "remind the dose" — it's <em>ensuring continuity of treatment.</em></p>
+              <p>Native design for iOS and Android required two parallel specifications while maintaining a unified information architecture. What diverged: navigation patterns and gestures. What stayed: the data model and state transitions.</p>
+            </div>
           </div>
-          <h2 class="cs-title">MedTrack — iOS & Android</h2>
-          <p class="cs-company">UX/UI Design projekt · 2024</p>
-          <p class="cs-focus">Platform Architecture · Behavioral Design · Cross-Platform UX</p>
-          <div class="cs-body">
-            <p>Medikační adherence je behaviorální problém, který si aplikace pro připomínání léků systematicky zjednodušují na notifikační problém. MedTrack vycházel z jiného předpokladu: core job-to-be-done není "připomenout dávku", ale <strong style="color:var(--cream)">zajistit kontinuitu léčby.</strong></p>
-            <p>Rozhodnutí designovat nativně pro iOS i Android — namísto cross-platform UI vrstvy — vyžadovalo udržovat dvě paralelní design specifikace při zachování jednotné informační architektury. Co bylo divergováno: navigační vzory, gesture conventions, component behavior. Co zůstalo jednotné: datový model, stavové přechody, komunikační architektura.</p>
-            <p>User flows primárně počítají s edge cases — failure states byly navrženy jako first-class scénáře, ne okrajové případy.</p>
+          <a href="casestudy-medtrack.html" class="cs-link">
+            <span>Read case study</span>
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9h12M9 3l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+        <div class="cs-visual">
+          <img src="img/Capture-2026-04-11-174047.png" alt="MedTrack — iOS & Android">
+        </div>
+        <div class="cs-detail" id="cs3-detail">
+          <div class="cs-detail-grid">
+            <div class="cs-detail-block">
+              <h4>Context & challenge</h4>
+              <p>Doctor–patient communication features are part of the primary system model. Treatment interruption most often happens not from forgetting, but from the inability to renew a prescription or consult a status change in time. The scope decision was systemic, not product-level.</p>
+            </div>
+            <div class="cs-detail-block">
+              <h4>Approach & decisions</h4>
+              <p>Native fidelity vs. design maintenance overhead was the main trade-off. An application handling sensitive health data in urgent states needs the interaction predictability that native design guarantees.</p>
+            </div>
+            <div class="cs-detail-block">
+              <h4>Reflection</h4>
+              <p>A platform designed to function under stress and cognitive degradation must account for the fact that users in a critical moment won't be able to compensate for design shortcomings. The edge case is the primary case.</p>
+            </div>
           </div>
         </div>
-        <a href="#cs3" class="cs-read-more" onclick="toggleDetail('cs3')">
-          <span id="cs3-link-text">Číst celou studii</span> ↓
-        </a>
-      </div>
-      <div class="cs-image-area">
-        <!-- VLOŽTE OBRÁZEK: nahraďte src atribut cestou k vašemu screenshotu -->
-        <!-- <img src="img/medtrack-preview.png" alt="MedTrack App"> -->
-        <div class="cs-image-placeholder">
-          <svg viewBox="0 0 40 40"><rect x="11" y="2" width="18" height="36" rx="3"/><line x1="16" y1="6" x2="24" y2="6"/><circle cx="20" cy="34" r="1.5"/></svg>
-          <span>Vložte screenshot projektu</span>
-        </div>
-      </div>
-      <div class="cs-detail" id="cs3-detail">
-        <div class="cs-detail-grid">
-          <div class="cs-detail-block">
-            <h4>Kontext & výzva</h4>
-            <p>Komunikační funkce s lékařem nebyly feature addition — jsou součástí primárního systémového modelu. Přerušení léčby nejčastěji nastává ne zapomenutím, ale neschopností včas obnovit recept nebo konzultovat změnu stavu. Scope rozhodnutí bylo systémové, ne produktové.</p>
-          </div>
-          <div class="cs-detail-block">
-            <h4>Přístup & rozhodnutí</h4>
-            <p>Native fidelity vs. design maintenance overhead byl hlavní trade-off. Aplikace pracující s citlivými zdravotními daty v urgentních stavech potřebuje interakční předvídatelnost, kterou native design zaručuje. Výsledkem jsou dva paralelní design systémy nad jednotnou IA.</p>
-          </div>
-          <div class="cs-detail-block">
-            <h4>Reflexe</h4>
-            <p>Platforma, která má fungovat v podmínkách stresu a kognitivní degradace, musí počítat s tím, že uživatel v kritickém momentu nebude schopen kompenzovat designové nedostatky. Edge case je primary case.</p>
-          </div>
-        </div>
-      </div>
-    </article>
+      </article>
 
+    </div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about">
-  <p class="section-label">O mně</p>
-  <div class="about-grid">
+  <div class="section-inner about-grid">
     <div class="about-text reveal">
-      <h2>Designuji systémy,<br><em>ne jen obrazovky.</em></h2>
-      <p>
-        Jsem UX/UI designérka se zaměřením na <strong>komplexní produkty</strong> — 
-        identity management, nemocniční systémy a behaviorální aplikace. 
-        Kombinuji analytické myšlení s vizuální precizností.
-      </p>
-      <p>
-        Moje práce propojuje <strong>UX výzkum, design systémy a technickou 
-        spolupráci</strong> — navrhuji rozhraní, která fungují v podmínkách 
-        vysoké kognitivní zátěže a nízkého prostoru pro chybu.
-      </p>
-      <p>
-        Aktuálně v roli Medior UX/UI Designer v Evolveu. 
-        Co-organizuji UX meetupy v Brně a spoluzakládám komunitu Vibecoders CZ/SK.
-      </p>
+      <p class="caption">About</p>
+      <h2 class="section-heading" style="margin-bottom:32px;">I design systems,<br><em>not just screens.</em></h2>
+      <p>I'm a UX/UI designer focused on <strong>complex products</strong> — identity management, hospital systems and behavioural applications. I combine analytical thinking with visual precision.</p>
+      <p>My work connects <strong>UX research, design systems and technical collaboration</strong> — I design interfaces that hold up under high cognitive load and low tolerance for error.</p>
+      <p>Currently Medior UX/UI Designer at Evolveum. I co-organise UX meetups in Brno and co-found the Vibecoders CZ/SK community.</p>
     </div>
-    <div class="about-right reveal">
-      <div class="skills-block">
-        <h3>Dovednosti</h3>
-        <div class="skill-list">
-          <span class="skill-pill">UX Research</span>
-          <span class="skill-pill">Design Systems</span>
-          <span class="skill-pill">Prototyping</span>
-          <span class="skill-pill">AI-assisted UX</span>
-          <span class="skill-pill">Vibecoding</span>
-          <span class="skill-pill">Frontend Dev</span>
+
+    <div class="reveal">
+      <div class="skills-section">
+        <p class="skills-label">Skills</p>
+        <div class="skills-grid">
+          <span class="skill-chip">UX Research</span>
+          <span class="skill-chip">Design Systems</span>
+          <span class="skill-chip">Prototyping</span>
+          <span class="skill-chip">AI-assisted UX</span>
+          <span class="skill-chip">Vibecoding</span>
+          <span class="skill-chip">Frontend Dev</span>
         </div>
       </div>
-      <div class="skills-block">
-        <h3>Nástroje</h3>
-        <div class="skill-list">
-          <span class="skill-pill">Figma</span>
-          <span class="skill-pill">Claude Code</span>
-          <span class="skill-pill">GitHub</span>
-          <span class="skill-pill">Miro</span>
-          <span class="skill-pill">Adobe CC</span>
+
+      <div class="skills-section">
+        <p class="skills-label">Tools</p>
+        <div class="skills-grid">
+          <span class="skill-chip">Figma</span>
+          <span class="skill-chip">Claude Code</span>
+          <span class="skill-chip">GitHub</span>
+          <span class="skill-chip">Miro</span>
+          <span class="skill-chip">Adobe CC</span>
         </div>
       </div>
+
       <div>
-        <h3 style="font-family:'DM Mono',monospace;font-size:11px;color:var(--pink);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:20px;">Zkušenosti</h3>
+        <p class="skills-label" style="margin-bottom:20px;">Experience</p>
         <div class="timeline">
-          <div class="timeline-item">
-            <p class="timeline-date">2025 – přítomnost</p>
-            <p class="timeline-role">Medior UX/UI Designer</p>
-            <p class="timeline-company">Evolveum · Remote</p>
+          <div>
+            <p class="tl-date">2025 – present</p>
+            <p class="tl-role">Medior UX/UI Designer</p>
+            <p class="tl-company">Evolveum · Remote</p>
           </div>
-          <div class="timeline-item">
-            <p class="timeline-date">Jan – Jul 2025</p>
-            <p class="timeline-role">UX/UI Designer</p>
-            <p class="timeline-company">ICZ a.s. · On-site</p>
+          <div>
+            <p class="tl-date">Jan – Jul 2025</p>
+            <p class="tl-role">UX/UI Designer</p>
+            <p class="tl-company">ICZ a.s. · On-site</p>
           </div>
-          <div class="timeline-item">
-            <p class="timeline-date">2020 – 2024</p>
-            <p class="timeline-role">Graphic & UI Designer</p>
-            <p class="timeline-company">CDV – Transport Research Centre</p>
+          <div>
+            <p class="tl-date">2020 – 2024</p>
+            <p class="tl-role">Graphic & UI Designer</p>
+            <p class="tl-company">CDV – Transport Research Centre</p>
           </div>
         </div>
+      </div>
+    </div>
+    <div class="about-photos reveal">
+      <div class="about-photo-card">
+        <img src="img/hackyourweekend.jpeg" alt="Hack Your Weekend 2025">
+        <p class="about-photo-caption">Hack Your Weekend 2025</p>
+      </div>
+      <div class="about-photo-card">
+        <img src="img/uxmeetups.JPG" alt="Figma Friends Watch Party 2025">
+        <p class="about-photo-caption">Figma Friends Watch Party 2025</p>
       </div>
     </div>
   </div>
@@ -877,14 +1033,24 @@
 <!-- CONTACT -->
 <section id="contact">
   <div class="contact-inner reveal">
-    <h2>Pojďme<br><em>spolupracovat.</em></h2>
-    <p>
-      Zajímají vás komplexní systémové výzvy nebo máte zájem o spolupráci? 
-      Ráda se potkám na kávě v Brně nebo zavolám online.
-    </p>
+    <p class="caption" style="justify-content:center;">Contact</p>
+    <h2 class="section-heading">Let's<br><em>work together.</em></h2>
+    <p>Interested in complex system challenges or looking to collaborate? I'm happy to meet for coffee in Brno or jump on a call online.</p>
     <div class="contact-links">
-      <a href="mailto:eliska.soukupova.job@gmail.com" class="btn-primary">eliska.soukupova.job@gmail.com →</a>
-      <a href="tel:+420731893227" class="btn-secondary">+420 731 893 227</a>
+      <a href="mailto:eliska.soukupova.job@gmail.com" class="btn-pill">
+        eliska.soukupova.job@gmail.com
+      </a>
+      <a href="tel:+420731893227" class="btn-pill-outline">
+        +420 731 893 227
+      </a>
+    </div>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/eliska-soukupova/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="https://www.behance.net/sloupec616c" target="_blank" rel="noopener" class="social-link" aria-label="Behance">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M7.443 5.35c.639 0 1.23.05 1.77.198.541.099.984.297 1.377.544.394.247.689.594.886 1.04.197.395.296.889.296 1.432 0 .593-.148 1.088-.444 1.532-.295.395-.739.74-1.33 1.037.788.198 1.378.594 1.77 1.137.394.543.591 1.186.591 1.927 0 .642-.148 1.186-.394 1.68-.247.445-.591.84-1.034 1.138-.444.296-.936.495-1.476.643-.542.099-1.083.148-1.624.148H1V5.35h6.443zm-.394 5.54c.493 0 .886-.099 1.181-.346.295-.247.443-.593.443-1.088 0-.247-.049-.494-.148-.642-.099-.197-.246-.345-.394-.444-.148-.099-.345-.148-.542-.198-.198-.05-.394-.05-.591-.05H3.93v2.767h3.119zm.148 5.787c.247 0 .492-.05.739-.099.246-.05.443-.148.64-.296.196-.148.344-.346.492-.543.099-.247.148-.544.148-.84 0-.593-.148-1.038-.493-1.334-.345-.296-.788-.444-1.378-.444H3.93v3.556h3.267zm8.321-.395c.345.346.837.494 1.476.494.444 0 .837-.099 1.182-.346.295-.247.492-.494.59-.742h2.018c-.344 1.038-.836 1.779-1.525 2.224-.64.444-1.427.69-2.314.69-.64 0-1.23-.099-1.722-.296-.493-.198-.936-.494-1.28-.84-.345-.347-.64-.79-.788-1.285-.197-.494-.296-1.038-.296-1.631 0-.593.099-1.137.296-1.63.197-.494.443-.938.788-1.285.345-.395.787-.691 1.28-.889.493-.197 1.033-.296 1.623-.296.69 0 1.28.148 1.772.394.492.247.886.593 1.182 1.038.295.444.492.94.59 1.483.099.543.099 1.088.05 1.68h-5.822c.049.691.246 1.186.59 1.532l.11.005zm2.363-4.152c-.295-.296-.738-.444-1.28-.444-.344 0-.639.05-.886.198-.246.099-.443.247-.59.395-.148.148-.247.296-.296.494-.05.148-.099.296-.099.444h3.757c-.049-.543-.295-.987-.606-1.087zm-3.513-5.935h4.592v.987h-4.592v-.987z"/></svg>
+      </a>
     </div>
   </div>
 </section>
@@ -897,7 +1063,6 @@
 
 <script>
   // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e, i) => {
       if (e.isIntersecting) {
@@ -905,44 +1070,41 @@
         io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.08 });
-  reveals.forEach(el => io.observe(el));
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // Toggle case study detail
   function toggleDetail(id) {
     const article = document.getElementById(id);
-    const detail = document.getElementById(id + '-detail');
+    const detail  = document.getElementById(id + '-detail');
     const linkText = document.getElementById(id + '-link-text');
-    const isExpanded = article.classList.contains('expanded');
+    const isOpen  = article.classList.contains('expanded');
 
-    // Close all
-    document.querySelectorAll('.case-study').forEach(cs => cs.classList.remove('expanded'));
+    document.querySelectorAll('.cs-card').forEach(c => c.classList.remove('expanded'));
     document.querySelectorAll('.cs-detail').forEach(d => d.style.display = 'none');
-    document.querySelectorAll('[id$="-link-text"]').forEach(lt => lt.textContent = 'Číst celou studii');
+    document.querySelectorAll('[id$="-link-text"]').forEach(t => t.textContent = 'Read case study');
 
-    if (!isExpanded) {
+    if (!isOpen) {
       article.classList.add('expanded');
       detail.style.display = 'block';
       linkText.textContent = 'Zavřít';
-      setTimeout(() => article.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      setTimeout(() => article.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
     }
-    return false;
   }
 
-  // Active nav on scroll
+  // Active nav
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
   window.addEventListener('scroll', () => {
     let current = '';
     sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
     });
     navLinks.forEach(a => {
       a.style.color = a.getAttribute('href') === '#' + current
-        ? 'var(--cream)'
-        : 'var(--text-muted)';
+        ? 'var(--white)' : 'var(--text-muted)';
     });
-  });
+  }, { passive: true });
 </script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open /Users/eliskasoukupova/Documents/Portfolio/index.html)",
+      "Bash(curl -s \"https://www.ljubomir.design/\")",
+      "Bash(curl -s \"https://cdn.prod.website-files.com/66678386bd5b38e38c662869/css/ljubomir-design.webflow.shared.fc7fa4a0d.min.css\")",
+      "Bash(curl -s \"https://cdn.prod.website-files.com/66678386bd5b38e38c662869/css/ljubomir-design.webflow.66678386bd5b38e38c66286f-3f5cb7a33.min.css\")"
+    ]
+  }
+}
